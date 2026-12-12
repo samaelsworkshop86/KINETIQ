@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-obsidian: #090D12;
+  --color-graphite: #151C25;
+  --color-graphite-elevated: #1A232E;
+  --color-crisp: #F5F7FA;
+  --color-silver: #9AA7B5;
+  --color-electric: #39A9FF;
+  --color-electric-hover: #5BB9FF;
+}
+
+@layer base {
+  html {
+    background-color: #090D12;
+    color: #F5F7FA;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.65;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #090D12;
+    color: #F5F7FA;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Subtle faceted hero backdrop matching approved KINETIQ homepage mockup */
+.kinetiq-hero-facets {
+  background-color: #090D12;
+  background-image:
+    linear-gradient(118deg, rgba(21, 28, 37, 0.55) 0%, rgba(9, 13, 18, 0) 42%),
+    linear-gradient(242deg, rgba(21, 28, 37, 0.45) 12%, rgba(9, 13, 18, 0) 56%),
+    linear-gradient(35deg, rgba(16, 22, 30, 0.65) 0%, rgba(9, 13, 18, 0) 38%);
+}
+
+/* Visible accessible focus indicator */
+:focus-visible {
+  outline: 2px solid #39A9FF;
+  outline-offset: 3px;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "KINETIQ — Performance Nutrition Concept",
+  "description": "KINETIQ (provisional name): ENERGY. STRENGTH. ENDURANCE. Unpublished draft concept website for performance nutrition.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
