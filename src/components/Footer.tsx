@@ -1,4 +1,4 @@
-import {AppRoute, NavigateOptions} from '../types/navigation';
+import {AppRoute, NavigateOptions, routeHref} from '../types/navigation';
 
 interface FooterProps {
   onNavigate: (route: AppRoute, options?: NavigateOptions) => void;
@@ -29,28 +29,28 @@ export function Footer({onNavigate}: FooterProps) {
 
           <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-7 gap-y-3">
             <a
-              href="/"
+              href={routeHref('/')}
               onClick={(e) => go(e, '/')}
               className="text-base font-medium text-[#F5F7FA] hover:text-[#5CB8FF] transition-colors whitespace-nowrap"
             >
               Home
             </a>
             <a
-              href="/formula"
+              href={routeHref('/formula')}
               onClick={(e) => go(e, '/formula')}
               className="text-base font-medium text-[#F5F7FA] hover:text-[#5CB8FF] transition-colors whitespace-nowrap"
             >
               Formula
             </a>
             <a
-              href="/company"
+              href={routeHref('/company')}
               onClick={(e) => go(e, '/company')}
               className="text-base font-medium text-[#F5F7FA] hover:text-[#5CB8FF] transition-colors whitespace-nowrap"
             >
               Company
             </a>
             <a
-              href="/formula#faq"
+              href={routeHref('/formula', 'faq')}
               onClick={(e) => go(e, '/formula', 'faq')}
               className="text-base font-medium text-[#C2CDD8] hover:text-[#F5F7FA] transition-colors whitespace-nowrap"
             >
@@ -66,7 +66,7 @@ export function Footer({onNavigate}: FooterProps) {
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <a
-              href="/company#privacy"
+              href={routeHref('/company', 'privacy')}
               onClick={(e) => go(e, '/company', 'privacy')}
               className="text-[#C2CDD8] hover:text-[#F5F7FA] transition-colors whitespace-nowrap"
             >
@@ -76,7 +76,7 @@ export function Footer({onNavigate}: FooterProps) {
               •
             </span>
             <a
-              href="/company#terms"
+              href={routeHref('/company', 'terms')}
               onClick={(e) => go(e, '/company', 'terms')}
               className="text-[#C2CDD8] hover:text-[#F5F7FA] transition-colors whitespace-nowrap"
             >
@@ -86,7 +86,7 @@ export function Footer({onNavigate}: FooterProps) {
               •
             </span>
             <a
-              href="/company#accessibility"
+              href={routeHref('/company', 'accessibility')}
               onClick={(e) => go(e, '/company', 'accessibility')}
               className="text-[#C2CDD8] hover:text-[#F5F7FA] transition-colors whitespace-nowrap"
             >
@@ -96,7 +96,7 @@ export function Footer({onNavigate}: FooterProps) {
               •
             </span>
             <a
-              href="/company#disclosures"
+              href={routeHref('/company', 'disclosures')}
               onClick={(e) => go(e, '/company', 'disclosures')}
               className="text-[#C2CDD8] hover:text-[#F5F7FA] transition-colors whitespace-nowrap"
             >
