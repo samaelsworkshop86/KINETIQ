@@ -37,3 +37,30 @@ export const PAGE_METADATA: Record<AppRoute, PageMeta> = {
 export interface NavigateOptions {
   sectionId?: string;
 }
+
+// Vite base path: '/' in dev, '/KINETIQ/' on GitHub Pages (see vite.config.ts).
+// All routing and link hrefs must stay under this base, otherwise direct
+// visits/refreshes to /KINETIQ/formula fall through to Home and pushState
+// URLs like /formula leave the deployed site entirely.
+const BASE_URL = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+/** Full URL path for a route under the deployed base, e.g. /KINETIQ/formula. */
+export function routeHref(route: AppRoute, sectionId?: string): string {
+  const path = route === '/' ? BASE_URL : `${BASE_URL}${route.slice(1)}`;
+  return sectionId ? `${path}#${sectionId}` : path;
+}
+
+/** Strip the deployed base from a browser pathname, e.g. /KINETIQ/formula -> /formula. */
+export function stripBase(pathname: string): string {
+  if (BASE_URL !== '/') {
+    if (pathname === BASE_URL.slice(0, -1)) {
+      return '/';
+    }
+    if (pathname.startsWith(BASE_URL)) {
+      return `/${pathname.slice(BASE_URL.length)}`;
+    }
+  }
+  return pathname;
+}

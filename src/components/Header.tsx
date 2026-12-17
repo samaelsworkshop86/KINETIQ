@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react';
 import {Menu, X} from 'lucide-react';
-import {AppRoute, NavigateOptions} from '../types/navigation';
+import {AppRoute, NavigateOptions, routeHref} from '../types/navigation';
 import {KinetiqLogo} from './KinetiqLogo';
 
 interface HeaderProps {
@@ -43,7 +43,7 @@ export function Header({currentRoute, onNavigate}: HeaderProps) {
     <header className="sticky top-0 z-50 bg-[#0A0E14]/95 backdrop-blur-md border-b border-white/10">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between gap-8">
         <a
-          href="/"
+          href={routeHref('/')}
           onClick={(e) => handleLinkClick(e, '/')}
           className="inline-flex items-center py-2 rounded-md whitespace-nowrap shrink-0"
           aria-label="KINETIQ Home"
@@ -61,7 +61,7 @@ export function Header({currentRoute, onNavigate}: HeaderProps) {
             return (
               <a
                 key={item.route}
-                href={item.route}
+                href={routeHref(item.route)}
                 onClick={(e) => handleLinkClick(e, item.route)}
                 aria-current={isActive ? 'page' : undefined}
                 className={`relative py-2 text-[17px] font-semibold tracking-tight whitespace-nowrap shrink-0 transition-colors duration-150 ${
@@ -114,7 +114,7 @@ export function Header({currentRoute, onNavigate}: HeaderProps) {
               return (
                 <li key={item.route}>
                   <a
-                    href={item.route}
+                    href={routeHref(item.route)}
                     onClick={(e) => handleLinkClick(e, item.route)}
                     aria-current={isActive ? 'page' : undefined}
                     className={`flex items-center justify-between min-h-[48px] px-4 rounded-lg text-[17px] font-semibold transition-colors duration-150 ${

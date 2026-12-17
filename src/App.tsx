@@ -6,13 +6,14 @@ import {useDocumentMeta} from './hooks/useDocumentMeta';
 import {CompanyPage} from './pages/CompanyPage';
 import {FormulaPage} from './pages/FormulaPage';
 import {HomePage} from './pages/HomePage';
-import {AppRoute, NavigateOptions} from './types/navigation';
+import {AppRoute, NavigateOptions, routeHref, stripBase} from './types/navigation';
 
 function resolveRoute(pathname: string): AppRoute {
-  if (pathname === '/formula' || pathname.startsWith('/formula/')) {
+  const path = stripBase(pathname);
+  if (path === '/formula' || path.startsWith('/formula/')) {
     return '/formula';
   }
-  if (pathname === '/company' || pathname.startsWith('/company/')) {
+  if (path === '/company' || path.startsWith('/company/')) {
     return '/company';
   }
   return '/';
@@ -64,8 +65,7 @@ export default function App() {
 
   const navigate = useCallback(
     (nextRoute: AppRoute, options?: NavigateOptions) => {
-      const hashPart = options?.sectionId ? `#${options.sectionId}` : '';
-      const targetUrl = `${nextRoute}${hashPart}`;
+      const targetUrl = routeHref(nextRoute, options?.sectionId);
 
       if (window.location.pathname + window.location.hash !== targetUrl) {
         window.history.pushState(null, '', targetUrl);
